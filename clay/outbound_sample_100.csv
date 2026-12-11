@@ -1,0 +1,101 @@
+brand_name,website_domain,instagram,list_source,contact_name,contact_role,email,email_status,fit_score,variant
+DermaGlow Labs,dermaglowlabs.example,@dermaglowlabs,instagram_skincare_directory,Riya Mehta,Founder,riya@dermaglowlabs.example,verified,49,problem_led
+VelvetDrop Labs,velvetdroplabs.example,@velvetdroplabs,marketplace_launch_list,Kabir Singh,Founder,kabir@velvetdroplabs.example,verified,56,problem_led
+PurePeptide Labs,purepeptidelabs.example,@purepeptidelabs,nykaa_indie_watch,Neha Kapoor,Co-founder,neha@purepeptidelabs.example,verified,63,problem_led
+SaffronMist Labs,saffronmistlabs.example,@saffronmistlabs,shopify_india_beauty,Aarav Patel,Founder,aarav@saffronmistlabs.example,verified,44,problem_led
+KayaDew Labs,kayadewlabs.example,@kayadewlabs,amazon_beauty_new_releases,Ananya Rao,Founder,ananya@kayadewlabs.example,verified,51,problem_led
+AuraBotanics Labs,aurabotanicslabs.example,@aurabotanicslabs,instagram_skincare_directory,Vikram Nair,Co-founder,vikram@aurabotanicslabs.example,verified,58,problem_led
+NectarVeda Labs,nectarvedalabs.example,@nectarvedalabs,marketplace_launch_list,Meera Sharma,Founder,meera@nectarvedalabs.example,verified,65,problem_led
+ZestSkin Labs,zestskinlabs.example,@zestskinlabs,nykaa_indie_watch,Rohan Verma,Founder,rohan@zestskinlabs.example,verified,46,problem_led
+LumiSerum Labs,lumiserumlabs.example,@lumiserumlabs,shopify_india_beauty,Isha Joshi,Co-founder,isha@lumiserumlabs.example,verified,53,problem_led
+VedaDrops Labs,vedadropslabs.example,@vedadropslabs,amazon_beauty_new_releases,Siddharth Iyer,Founder,siddharth@vedadropslabs.example,risky,60,problem_led
+BloomLab Labs,bloomlablabs.example,@bloomlablabs,instagram_skincare_directory,Tara Mehta,Founder,tara@bloomlablabs.example,verified,67,problem_led
+SatinElixir Labs,satinelixirlabs.example,@satinelixirlabs,marketplace_launch_list,Karan Singh,Co-founder,karan@satinelixirlabs.example,verified,48,problem_led
+GlowCraft Labs,glowcraftlabs.example,@glowcraftlabs,nykaa_indie_watch,Divya Kapoor,Founder,divya@glowcraftlabs.example,verified,55,problem_led
+HerbAlchemy Labs,herbalchemylabs.example,@herbalchemylabs,shopify_india_beauty,Arjun Patel,Founder,arjun@herbalchemylabs.example,verified,62,problem_led
+DewScience Labs,dewsciencelabs.example,@dewsciencelabs,amazon_beauty_new_releases,Priya Rao,Co-founder,priya@dewsciencelabs.example,verified,43,problem_led
+PetalLab Labs,petallablabs.example,@petallablabs,instagram_skincare_directory,Nikhil Nair,Founder,nikhil@petallablabs.example,verified,50,problem_led
+CeraPure Labs,cerapurelabs.example,@cerapurelabs,marketplace_launch_list,Shreya Sharma,Founder,shreya@cerapurelabs.example,verified,57,problem_led
+BioRadiance Labs,bioradiancelabs.example,@bioradiancelabs,nykaa_indie_watch,Aditya Verma,Co-founder,aditya@bioradiancelabs.example,verified,64,problem_led
+KesarGlow Labs,kesarglowlabs.example,@kesarglowlabs,shopify_india_beauty,Pooja Joshi,Founder,pooja@kesarglowlabs.example,verified,45,problem_led
+OpalSkin Labs,opalskinlabs.example,@opalskinlabs,amazon_beauty_new_releases,Varun Iyer,Founder,varun@opalskinlabs.example,risky,52,problem_led
+DermaGlow Co 2,dermaglowco2.example,@dermaglowco2,instagram_skincare_directory,Riya Mehta,Co-founder,riya@dermaglowco2.example,verified,59,problem_led
+VelvetDrop Co 2,velvetdropco2.example,@velvetdropco2,marketplace_launch_list,Kabir Singh,Founder,kabir@velvetdropco2.example,verified,66,problem_led
+PurePeptide Co 2,purepeptideco2.example,@purepeptideco2,nykaa_indie_watch,Neha Kapoor,Founder,neha@purepeptideco2.example,verified,47,problem_led
+SaffronMist Co 2,saffronmistco2.example,@saffronmistco2,shopify_india_beauty,Aarav Patel,Co-founder,aarav@saffronmistco2.example,verified,54,problem_led
+KayaDew Co 2,kayadewco2.example,@kayadewco2,amazon_beauty_new_releases,Ananya Rao,Founder,ananya@kayadewco2.example,verified,61,problem_led
+AuraBotanics Co 2,aurabotanicsco2.example,@aurabotanicsco2,instagram_skincare_directory,Vikram Nair,Founder,vikram@aurabotanicsco2.example,verified,42,sample_offer_led
+NectarVeda Co 2,nectarvedaco2.example,@nectarvedaco2,marketplace_launch_list,Meera Sharma,Co-founder,meera@nectarvedaco2.example,verified,49,sample_offer_led
+ZestSkin Co 2,zestskinco2.example,@zestskinco2,nykaa_indie_watch,Rohan Verma,Founder,rohan@zestskinco2.example,verified,56,sample_offer_led
+LumiSerum Co 2,lumiserumco2.example,@lumiserumco2,shopify_india_beauty,Isha Joshi,Founder,isha@lumiserumco2.example,verified,63,sample_offer_led
+VedaDrops Co 2,vedadropsco2.example,@vedadropsco2,amazon_beauty_new_releases,Siddharth Iyer,Co-founder,siddharth@vedadropsco2.example,risky,44,sample_offer_led
+BloomLab Co 2,bloomlabco2.example,@bloomlabco2,instagram_skincare_directory,Tara Mehta,Founder,tara@bloomlabco2.example,verified,51,sample_offer_led
+SatinElixir Co 2,satinelixirco2.example,@satinelixirco2,marketplace_launch_list,Karan Singh,Founder,karan@satinelixirco2.example,verified,58,sample_offer_led
+GlowCraft Co 2,glowcraftco2.example,@glowcraftco2,nykaa_indie_watch,Divya Kapoor,Co-founder,divya@glowcraftco2.example,verified,65,sample_offer_led
+HerbAlchemy Co 2,herbalchemyco2.example,@herbalchemyco2,shopify_india_beauty,Arjun Patel,Founder,arjun@herbalchemyco2.example,verified,46,sample_offer_led
+DewScience Co 2,dewscienceco2.example,@dewscienceco2,amazon_beauty_new_releases,Priya Rao,Founder,priya@dewscienceco2.example,verified,53,sample_offer_led
+PetalLab Co 2,petallabco2.example,@petallabco2,instagram_skincare_directory,Nikhil Nair,Co-founder,nikhil@petallabco2.example,verified,60,sample_offer_led
+CeraPure Co 2,cerapureco2.example,@cerapureco2,marketplace_launch_list,Shreya Sharma,Founder,shreya@cerapureco2.example,verified,67,sample_offer_led
+BioRadiance Co 2,bioradianceco2.example,@bioradianceco2,nykaa_indie_watch,Aditya Verma,Founder,aditya@bioradianceco2.example,verified,48,sample_offer_led
+KesarGlow Co 2,kesarglowco2.example,@kesarglowco2,shopify_india_beauty,Pooja Joshi,Co-founder,pooja@kesarglowco2.example,verified,55,sample_offer_led
+OpalSkin Co 2,opalskinco2.example,@opalskinco2,amazon_beauty_new_releases,Varun Iyer,Founder,varun@opalskinco2.example,risky,62,sample_offer_led
+DermaGlow Naturals 3,dermaglownaturals3.example,@dermaglownaturals3,instagram_skincare_directory,Riya Mehta,Founder,riya@dermaglownaturals3.example,verified,43,sample_offer_led
+VelvetDrop Naturals 3,velvetdropnaturals3.example,@velvetdropnaturals3,marketplace_launch_list,Kabir Singh,Co-founder,kabir@velvetdropnaturals3.example,verified,50,sample_offer_led
+PurePeptide Naturals 3,purepeptidenaturals3.example,@purepeptidenaturals3,nykaa_indie_watch,Neha Kapoor,Founder,neha@purepeptidenaturals3.example,verified,57,sample_offer_led
+SaffronMist Naturals 3,saffronmistnaturals3.example,@saffronmistnaturals3,shopify_india_beauty,Aarav Patel,Founder,aarav@saffronmistnaturals3.example,verified,64,sample_offer_led
+KayaDew Naturals 3,kayadewnaturals3.example,@kayadewnaturals3,amazon_beauty_new_releases,Ananya Rao,Co-founder,ananya@kayadewnaturals3.example,verified,45,sample_offer_led
+AuraBotanics Naturals 3,aurabotanicsnaturals3.example,@aurabotanicsnaturals3,instagram_skincare_directory,Vikram Nair,Founder,vikram@aurabotanicsnaturals3.example,verified,52,sample_offer_led
+NectarVeda Naturals 3,nectarvedanaturals3.example,@nectarvedanaturals3,marketplace_launch_list,Meera Sharma,Founder,meera@nectarvedanaturals3.example,verified,59,sample_offer_led
+ZestSkin Naturals 3,zestskinnaturals3.example,@zestskinnaturals3,nykaa_indie_watch,Rohan Verma,Co-founder,rohan@zestskinnaturals3.example,verified,66,sample_offer_led
+LumiSerum Naturals 3,lumiserumnaturals3.example,@lumiserumnaturals3,shopify_india_beauty,Isha Joshi,Founder,isha@lumiserumnaturals3.example,verified,47,sample_offer_led
+VedaDrops Naturals 3,vedadropsnaturals3.example,@vedadropsnaturals3,amazon_beauty_new_releases,Siddharth Iyer,Founder,siddharth@vedadropsnaturals3.example,risky,54,sample_offer_led
+BloomLab Naturals 3,bloomlabnaturals3.example,@bloomlabnaturals3,instagram_skincare_directory,Tara Mehta,Co-founder,tara@bloomlabnaturals3.example,verified,61,
+SatinElixir Naturals 3,satinelixirnaturals3.example,@satinelixirnaturals3,marketplace_launch_list,Karan Singh,Founder,karan@satinelixirnaturals3.example,verified,42,
+GlowCraft Naturals 3,glowcraftnaturals3.example,@glowcraftnaturals3,nykaa_indie_watch,Divya Kapoor,Founder,divya@glowcraftnaturals3.example,verified,49,
+HerbAlchemy Naturals 3,herbalchemynaturals3.example,@herbalchemynaturals3,shopify_india_beauty,Arjun Patel,Co-founder,arjun@herbalchemynaturals3.example,verified,56,
+DewScience Naturals 3,dewsciencenaturals3.example,@dewsciencenaturals3,amazon_beauty_new_releases,Priya Rao,Founder,priya@dewsciencenaturals3.example,verified,63,
+PetalLab Naturals 3,petallabnaturals3.example,@petallabnaturals3,instagram_skincare_directory,Nikhil Nair,Founder,nikhil@petallabnaturals3.example,verified,44,
+CeraPure Naturals 3,cerapurenaturals3.example,@cerapurenaturals3,marketplace_launch_list,Shreya Sharma,Co-founder,shreya@cerapurenaturals3.example,verified,51,
+BioRadiance Naturals 3,bioradiancenaturals3.example,@bioradiancenaturals3,nykaa_indie_watch,Aditya Verma,Founder,aditya@bioradiancenaturals3.example,verified,58,
+KesarGlow Naturals 3,kesarglownaturals3.example,@kesarglownaturals3,shopify_india_beauty,Pooja Joshi,Founder,pooja@kesarglownaturals3.example,verified,65,
+OpalSkin Naturals 3,opalskinnaturals3.example,@opalskinnaturals3,amazon_beauty_new_releases,Varun Iyer,Co-founder,varun@opalskinnaturals3.example,risky,46,
+DermaGlow Skincare 4,dermaglowskincare4.example,@dermaglowskincare4,instagram_skincare_directory,Riya Mehta,Founder,riya@dermaglowskincare4.example,verified,53,
+VelvetDrop Skincare 4,velvetdropskincare4.example,@velvetdropskincare4,marketplace_launch_list,Kabir Singh,Founder,kabir@velvetdropskincare4.example,verified,60,
+PurePeptide Skincare 4,purepeptideskincare4.example,@purepeptideskincare4,nykaa_indie_watch,Neha Kapoor,Co-founder,neha@purepeptideskincare4.example,verified,67,
+SaffronMist Skincare 4,saffronmistskincare4.example,@saffronmistskincare4,shopify_india_beauty,Aarav Patel,Founder,aarav@saffronmistskincare4.example,verified,48,
+KayaDew Skincare 4,kayadewskincare4.example,@kayadewskincare4,amazon_beauty_new_releases,Ananya Rao,Founder,ananya@kayadewskincare4.example,verified,55,
+AuraBotanics Skincare 4,aurabotanicsskincare4.example,@aurabotanicsskincare4,instagram_skincare_directory,Vikram Nair,Co-founder,vikram@aurabotanicsskincare4.example,verified,62,
+NectarVeda Skincare 4,nectarvedaskincare4.example,@nectarvedaskincare4,marketplace_launch_list,Meera Sharma,Founder,meera@nectarvedaskincare4.example,verified,43,
+ZestSkin Skincare 4,zestskinskincare4.example,@zestskinskincare4,nykaa_indie_watch,Rohan Verma,Founder,rohan@zestskinskincare4.example,verified,50,
+LumiSerum Skincare 4,lumiserumskincare4.example,@lumiserumskincare4,shopify_india_beauty,Isha Joshi,Co-founder,isha@lumiserumskincare4.example,verified,57,
+VedaDrops Skincare 4,vedadropsskincare4.example,@vedadropsskincare4,amazon_beauty_new_releases,Siddharth Iyer,Founder,siddharth@vedadropsskincare4.example,risky,64,
+BloomLab Skincare 4,bloomlabskincare4.example,@bloomlabskincare4,instagram_skincare_directory,Tara Mehta,Founder,tara@bloomlabskincare4.example,verified,45,
+SatinElixir Skincare 4,satinelixirskincare4.example,@satinelixirskincare4,marketplace_launch_list,Karan Singh,Co-founder,karan@satinelixirskincare4.example,verified,52,
+GlowCraft Skincare 4,glowcraftskincare4.example,@glowcraftskincare4,nykaa_indie_watch,Divya Kapoor,Founder,divya@glowcraftskincare4.example,verified,59,
+HerbAlchemy Skincare 4,herbalchemyskincare4.example,@herbalchemyskincare4,shopify_india_beauty,Arjun Patel,Founder,arjun@herbalchemyskincare4.example,verified,66,
+DewScience Skincare 4,dewscienceskincare4.example,@dewscienceskincare4,amazon_beauty_new_releases,Priya Rao,Co-founder,priya@dewscienceskincare4.example,verified,47,
+PetalLab Skincare 4,petallabskincare4.example,@petallabskincare4,instagram_skincare_directory,Nikhil Nair,Founder,nikhil@petallabskincare4.example,verified,54,
+CeraPure Skincare 4,cerapureskincare4.example,@cerapureskincare4,marketplace_launch_list,Shreya Sharma,Founder,shreya@cerapureskincare4.example,verified,61,
+BioRadiance Skincare 4,bioradianceskincare4.example,@bioradianceskincare4,nykaa_indie_watch,Aditya Verma,Co-founder,aditya@bioradianceskincare4.example,verified,42,
+KesarGlow Skincare 4,kesarglowskincare4.example,@kesarglowskincare4,shopify_india_beauty,Pooja Joshi,Founder,pooja@kesarglowskincare4.example,verified,49,
+OpalSkin Skincare 4,opalskinskincare4.example,@opalskinskincare4,amazon_beauty_new_releases,Varun Iyer,Founder,varun@opalskinskincare4.example,risky,56,
+DermaGlow Botanics 5,dermaglowbotanics5.example,@dermaglowbotanics5,instagram_skincare_directory,Riya Mehta,Co-founder,riya@dermaglowbotanics5.example,verified,63,
+VelvetDrop Botanics 5,velvetdropbotanics5.example,@velvetdropbotanics5,marketplace_launch_list,Kabir Singh,Founder,kabir@velvetdropbotanics5.example,verified,44,
+PurePeptide Botanics 5,purepeptidebotanics5.example,@purepeptidebotanics5,nykaa_indie_watch,Neha Kapoor,Founder,neha@purepeptidebotanics5.example,verified,51,
+SaffronMist Botanics 5,saffronmistbotanics5.example,@saffronmistbotanics5,shopify_india_beauty,Aarav Patel,Co-founder,aarav@saffronmistbotanics5.example,verified,58,
+KayaDew Botanics 5,kayadewbotanics5.example,@kayadewbotanics5,amazon_beauty_new_releases,Ananya Rao,Founder,ananya@kayadewbotanics5.example,verified,65,
+AuraBotanics Botanics 5,aurabotanicsbotanics5.example,@aurabotanicsbotanics5,instagram_skincare_directory,Vikram Nair,Founder,vikram@aurabotanicsbotanics5.example,verified,46,
+NectarVeda Botanics 5,nectarvedabotanics5.example,@nectarvedabotanics5,marketplace_launch_list,Meera Sharma,Co-founder,meera@nectarvedabotanics5.example,verified,53,
+ZestSkin Botanics 5,zestskinbotanics5.example,@zestskinbotanics5,nykaa_indie_watch,Rohan Verma,Founder,rohan@zestskinbotanics5.example,verified,60,
+LumiSerum Botanics 5,lumiserumbotanics5.example,@lumiserumbotanics5,shopify_india_beauty,Isha Joshi,Founder,isha@lumiserumbotanics5.example,verified,67,
+VedaDrops Botanics 5,vedadropsbotanics5.example,@vedadropsbotanics5,amazon_beauty_new_releases,Siddharth Iyer,Co-founder,siddharth@vedadropsbotanics5.example,risky,48,
+BloomLab Botanics 5,bloomlabbotanics5.example,@bloomlabbotanics5,instagram_skincare_directory,Tara Mehta,Founder,tara@bloomlabbotanics5.example,verified,55,
+SatinElixir Botanics 5,satinelixirbotanics5.example,@satinelixirbotanics5,marketplace_launch_list,Karan Singh,Founder,karan@satinelixirbotanics5.example,verified,62,
+GlowCraft Botanics 5,glowcraftbotanics5.example,@glowcraftbotanics5,nykaa_indie_watch,Divya Kapoor,Co-founder,divya@glowcraftbotanics5.example,verified,43,
+HerbAlchemy Botanics 5,herbalchemybotanics5.example,@herbalchemybotanics5,shopify_india_beauty,Arjun Patel,Founder,arjun@herbalchemybotanics5.example,verified,50,
+DewScience Botanics 5,dewsciencebotanics5.example,@dewsciencebotanics5,amazon_beauty_new_releases,Priya Rao,Founder,priya@dewsciencebotanics5.example,verified,57,
+PetalLab Botanics 5,petallabbotanics5.example,@petallabbotanics5,instagram_skincare_directory,Nikhil Nair,Co-founder,nikhil@petallabbotanics5.example,verified,64,
+CeraPure Botanics 5,cerapurebotanics5.example,@cerapurebotanics5,marketplace_launch_list,Shreya Sharma,Founder,shreya@cerapurebotanics5.example,verified,45,
+BioRadiance Botanics 5,bioradiancebotanics5.example,@bioradiancebotanics5,nykaa_indie_watch,Aditya Verma,Founder,aditya@bioradiancebotanics5.example,verified,52,
+KesarGlow Botanics 5,kesarglowbotanics5.example,@kesarglowbotanics5,shopify_india_beauty,Pooja Joshi,Co-founder,pooja@kesarglowbotanics5.example,verified,59,
+OpalSkin Botanics 5,opalskinbotanics5.example,@opalskinbotanics5,amazon_beauty_new_releases,Varun Iyer,Founder,varun@opalskinbotanics5.example,risky,66,

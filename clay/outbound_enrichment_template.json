@@ -1,0 +1,35 @@
+{
+  "templateName": "Serum Brand Outbound Waterfall (Free Plan <= 200 Rows)",
+  "description": "Enriches 100 hand-curated skincare serum brands inside Clay (Prospeo -> Findymail -> Dropcontact -> LeadMagic) and pushes verified results back to /api/webhooks/clay without needing a separate Hunter API key.",
+  "columns": [
+    { "name": "subjectId", "type": "text", "source": "webhook_payload" },
+    { "name": "subjectType", "type": "text", "source": "webhook_payload", "default": "lead" },
+    { "name": "brand_name", "type": "text", "source": "webhook_or_manual" },
+    { "name": "website_domain", "type": "url", "source": "webhook_or_manual" },
+    { "name": "instagram", "type": "text", "source": "webhook_or_manual" },
+    { "name": "list_source", "type": "text", "source": "manual_research" },
+    { "name": "pre_filter_fit", "type": "formula", "rule": "Only run paid enrichment if website_domain != '' OR instagram != ''" },
+    { "name": "waterfall_1_prospeo", "type": "clay_enrich", "provider": "prospeo", "credits": 1, "condition": "pre_filter_fit == true" },
+    { "name": "waterfall_2_findymail", "type": "clay_enrich", "provider": "findymail", "credits": 1, "condition": "waterfall_1_prospeo == ''" },
+    { "name": "waterfall_3_dropcontact", "type": "clay_enrich", "provider": "dropcontact", "credits": 1, "condition": "waterfall_2_findymail == ''" },
+    { "name": "waterfall_4_leadmagic", "type": "clay_enrich", "provider": "leadmagic", "credits": 1, "condition": "waterfall_3_dropcontact == ''" },
+    { "name": "verified_email", "type": "formula", "rule": "COALESCE(waterfall_1_prospeo, waterfall_2_findymail, waterfall_3_dropcontact, waterfall_4_leadmagic)" },
+    { "name": "email_verification", "type": "debounce_or_zerobounce", "note": "Keep only verified emails; mark risky separately" },
+    {
+      "name": "callback_to_pipette",
+      "type": "http_api",
+      "method": "POST",
+      "url": "{{NEXT_PUBLIC_APP_URL}}/api/webhooks/clay",
+      "headers": { "x-clay-webhook-auth": "{{CLAY_API_KEY}}" },
+      "body": {
+        "subjectId": "{{subjectId}}",
+        "subjectType": "{{subjectType}}",
+        "email": "{{verified_email}}",
+        "contactName": "{{contact_name}}",
+        "contactRole": "{{contact_role}}",
+        "emailStatus": "verified",
+        "creditsUsed": 1
+      }
+    }
+  ]
+}

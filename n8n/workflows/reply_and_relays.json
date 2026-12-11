@@ -1,0 +1,33 @@
+{
+  "name": "Serum GTM - Gmail Reply-To Stop Drip Trigger",
+  "nodes": [
+    {
+      "id": "gmail-trigger",
+      "name": "Gmail Trigger (Dedicated Reply-To)",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1,
+      "position": [100, 200],
+      "parameters": {
+        "pollTimes": { "item": [{ "mode": "everyMinute" }] }
+      }
+    },
+    {
+      "id": "pg-log-reply",
+      "name": "Insert Reply Event (Stops Nurture)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [360, 200],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO events (lead_id, type, payload, idempotency_key) SELECT id, 'reply', jsonb_build_object('from', $1, 'source', 'n8n_gmail_trigger'), 'gmail:' || $2 FROM leads WHERE email_norm = regexp_replace(lower(trim($1)), '\\+[^@]*@', '@') AND deleted_at IS NULL ON CONFLICT (idempotency_key) DO NOTHING;",
+        "additionalFields": {
+          "queryParams": "={{ $json.from.value[0].address }},{{ $json.id }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Gmail Trigger (Dedicated Reply-To)": { "main": [[{ "node": "Insert Reply Event (Stops Nurture)", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}

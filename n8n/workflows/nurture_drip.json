@@ -1,0 +1,72 @@
+{
+  "name": "Serum GTM - Warm Lead Nurture Sequence (Days 0, 2, 5, 9, 14)",
+  "nodes": [
+    {
+      "id": "cron-nurture",
+      "name": "Daily 10:00 AM IST Nurture Check",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [100, 200],
+      "parameters": {
+        "triggerTimes": { "item": [{ "hour": 10, "minute": 0 }] }
+      }
+    },
+    {
+      "id": "pg-eligible",
+      "name": "Fetch Consented Warm Leads (Not Replied/Booked/Suppressed)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [340, 200],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT l.id, l.name, l.email, l.created_at, EXTRACT(DAY FROM (now() - l.created_at))::int AS days_since FROM leads l WHERE l.tier = 'warm' AND l.marketing_consent = true AND l.status IN ('new', 'qualified') AND l.deleted_at IS NULL AND l.is_test = false AND EXTRACT(DAY FROM (now() - l.created_at))::int IN (0, 2, 5, 9, 14) AND NOT EXISTS (SELECT 1 FROM suppression_list s WHERE s.email_or_domain = l.email_norm) AND NOT EXISTS (SELECT 1 FROM events e WHERE e.lead_id = l.id AND e.type IN ('reply', 'calcom_booked')) AND NOT EXISTS (SELECT 1 FROM messages m WHERE m.lead_id = l.id AND m.template = 'nurture_day_' || EXTRACT(DAY FROM (now() - l.created_at))::int);"
+      }
+    },
+    {
+      "id": "code-template",
+      "name": "Build Nurture Email by Day (0, 2, 5, 9, 14)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [580, 200],
+      "parameters": {
+        "jsCode": "const appUrl = $env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';\nconst fromEmail = $env.EMAIL_FROM || 'hello@placeholder-serum-domain.example';\nconst brandName = $env.NEXT_PUBLIC_BUSINESS_NAME || 'Pipette Serum Labs';\nconst calUrl = $env.NEXT_PUBLIC_CALCOM_BOOKING_URL || 'https://cal.com/pipette-labs/consultation';\n\nreturn items.map(({ json }) => {\n  const day = Number(json.days_since);\n  const name = json.name || 'there';\n  const unsub = `${appUrl}/api/webhooks/brevo?action=unsubscribe&email=${encodeURIComponent(json.email)}`;\n  const templates = {\n    0: {\n      template: 'nurture_day_0',\n      subject: `${brandName}: Thanks for your serum enquiry + what happens next`,\n      body: `Hi ${name},\\n\\nThanks for reaching out to ${brandName}. Here are our 5 no-MOQ / low-MOQ services:\\n1. Existing serum base formulas + available packaging (No MOQ)\\n2. Packaging with customisation (Low MOQ)\\n3. Packaging & filling of your own bulk solution (No MOQ)\\n4. Label & outer carton design (No MOQ)\\n5. Label stamping (No MOQ)\\n\\nOur team is reviewing your request and will share matching options shortly.`\n    },\n    2: {\n      template: 'nurture_day_2',\n      subject: `How our existing serum formulas & customisation work`,\n      body: `Hi ${name},\\n\\nInstead of 6+ months of custom R&D, you can start with our stability-tested base serums (Vitamin C, Niacinamide, Hyaluronic, Peptide) and customise bottle finish, dropper, label, and outer carton at low/no MOQ.`\n    },\n    5: {\n      template: 'nurture_day_5',\n      subject: `Sample process, timelines & policy (${brandName})`,\n      body: `Hi ${name},\\n\\nReady to test texture and packaging in hand? We ship stock base samples within 3-5 business days (paid sample kits are credited toward your first production batch). Reply with your shipping PIN code to request one.`\n    },\n    9: {\n      template: 'nurture_day_9',\n      subject: `Common questions from D2C skincare founders`,\n      body: `Hi ${name},\\n\\nMost founders ask about shelf-life stability, batch sizes under 100 units, and label compliance. Reply directly to this email with your bottle volume or target launch date and we'll share a quick breakdown.`\n    },\n    14: {\n      template: 'nurture_day_14',\n      subject: `Quick check-in: 20-min serum launch walkthrough?`,\n      body: `Hi ${name},\\n\\nChecking in to see if you're still planning your serum launch. If helpful, you can book a 20-minute consultation directly here: ${calUrl}`\n    }\n  };\n  const chosen = templates[day] || templates[0];\n  const textContent = `${chosen.body}\\n\\n---\\nUnsubscribe: ${unsub}`;\n  return {\n    json: {\n      ...json,\n      template: chosen.template,\n      subject: chosen.subject,\n      textContent,\n      fromEmail,\n      brandName\n    }\n  };\n});"
+      }
+    },
+    {
+      "id": "http-brevo",
+      "name": "Send via Brevo API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4,
+      "position": [840, 200],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.brevo.com/v3/smtp/email",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "jsonParameters": true,
+        "bodyParametersJson": "={\"sender\":{\"name\":\"{{$json.brandName}}\",\"email\":\"{{$json.fromEmail}}\"},\"to\":[{\"email\":\"{{$json.email}}\",\"name\":\"{{$json.name}}\"}],\"replyTo\":{\"email\":\"{{$json.fromEmail.split('@')[0]}}+lead-{{$json.id}}@{{$json.fromEmail.split('@')[1]}}\"},\"subject\":\"{{$json.subject}}\",\"textContent\":\"{{$json.textContent}}\",\"tags\":[\"{{$json.template}}\",\"lead:{{$json.id}}\"]}"
+      }
+    },
+    {
+      "id": "pg-log-msg",
+      "name": "Record Nurture Message in Postgres",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [1100, 200],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO messages (lead_id, channel, template, status) VALUES ($1::uuid, 'email', $2, 'sent');",
+        "additionalFields": {
+          "queryParams": "={{ $json.id }},{{ $json.template }}"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Daily 10:00 AM IST Nurture Check": { "main": [[{ "node": "Fetch Consented Warm Leads (Not Replied/Booked/Suppressed)", "type": "main", "index": 0 }]] },
+    "Fetch Consented Warm Leads (Not Replied/Booked/Suppressed)": { "main": [[{ "node": "Build Nurture Email by Day (0, 2, 5, 9, 14)", "type": "main", "index": 0 }]] },
+    "Build Nurture Email by Day (0, 2, 5, 9, 14)": { "main": [[{ "node": "Send via Brevo API", "type": "main", "index": 0 }]] },
+    "Send via Brevo API": { "main": [[{ "node": "Record Nurture Message in Postgres", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}

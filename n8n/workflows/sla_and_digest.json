@@ -1,0 +1,76 @@
+{
+  "name": "Serum GTM - Daily IST Digest & SLA Backup",
+  "nodes": [
+    {
+      "id": "cron-digest",
+      "name": "Daily 8:30 PM IST Digest",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [100, 140],
+      "parameters": {
+        "triggerTimes": { "item": [{ "hour": 20, "minute": 30 }] }
+      }
+    },
+    {
+      "id": "pg-digest",
+      "name": "Summarize Warm Leads & Open DLQ",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [360, 140],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COUNT(*) FILTER (WHERE tier='hot' AND created_at > now() - INTERVAL '24 hours' AND is_test = false) AS hot_24h, COUNT(*) FILTER (WHERE tier='warm' AND created_at > now() - INTERVAL '24 hours' AND is_test = false) AS warm_24h, (SELECT COUNT(*) FROM dead_letters WHERE resolved = false) AS open_dlq FROM leads WHERE deleted_at IS NULL;"
+      }
+    },
+    {
+      "id": "tg-digest",
+      "name": "Send Telegram Daily Heartbeat",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [620, 140],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=Daily Serum GTM Heartbeat (IST):\nHot (24h): {{ $json.hot_24h }}\nWarm (24h): {{ $json.warm_24h }}\nOpen DLQ: {{ $json.open_dlq }}"
+      }
+    },
+    {
+      "id": "cron-sla",
+      "name": "15-Min IST Business Hours SLA Check",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [100, 340],
+      "parameters": {
+        "triggerTimes": { "item": [{ "mode": "everyX", "value": 15, "unit": "minutes" }] }
+      }
+    },
+    {
+      "id": "pg-sla",
+      "name": "Find Overdue Hot Leads (9am-9pm IST)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2,
+      "position": [360, 340],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, name, brand_name, EXTRACT(EPOCH FROM (now() - hot_alerted_at))::int / 60 AS age_min FROM leads WHERE tier = 'hot' AND contacted_at IS NULL AND hot_alerted_at IS NOT NULL AND deleted_at IS NULL AND is_test = false AND EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata')) BETWEEN 9 AND 20 AND hot_alerted_at < now() - INTERVAL '30 minutes' AND sla_reminded_30m_at IS NULL LIMIT 10;"
+      }
+    },
+    {
+      "id": "tg-sla",
+      "name": "Send Telegram SLA Backup Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [620, 340],
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=n8n SLA Reminder ({{ $json.age_min }}m): Hot lead {{ $json.name }} ({{ $json.brand_name || 'No brand' }}) still has no contacted_at."
+      }
+    }
+  ],
+  "connections": {
+    "Daily 8:30 PM IST Digest": { "main": [[{ "node": "Summarize Warm Leads & Open DLQ", "type": "main", "index": 0 }]] },
+    "Summarize Warm Leads & Open DLQ": { "main": [[{ "node": "Send Telegram Daily Heartbeat", "type": "main", "index": 0 }]] },
+    "15-Min IST Business Hours SLA Check": { "main": [[{ "node": "Find Overdue Hot Leads (9am-9pm IST)", "type": "main", "index": 0 }]] },
+    "Find Overdue Hot Leads (9am-9pm IST)": { "main": [[{ "node": "Send Telegram SLA Backup Alert", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "timezone": "Asia/Kolkata" }
+}
